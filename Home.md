@@ -5,6 +5,9 @@ traffic lights
 
 ![Capture](https://user-images.githubusercontent.com/131699605/234067321-fec69796-3627-48d4-8236-f11de26f4a49.PNG)
 traffic lights with button
+
+![image](https://user-images.githubusercontent.com/131699605/234073842-4bf402f1-b2a0-4431-9a55-009ee734961a.png)
+traffic lights with buzzer
 ****
 ````
 int button = 12;
