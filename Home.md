@@ -6,7 +6,7 @@ traffic lights
 ![Capture](https://user-images.githubusercontent.com/131699605/234067321-fec69796-3627-48d4-8236-f11de26f4a49.PNG)
 traffic lights with button
 ****
-
+````
 int button = 12;
 int red = 10;
 int yellow = 9;
