@@ -174,4 +174,32 @@ delay(1000);
 new picture 
 
 ````````
-new code
+void loop() {
+  // put your main code here, to run repeatedly:
+if (digitalRead(button) == HIGH){
+delay(15); // software debounce
+if (digitalRead(button) == HIGH) {
+changeLightsGreenRed(); //change lights from green to red
+delay(5000); //wait for 5 seconds
+changeLightsRedGreen(); //change lights from red to green 
+delay(2000); //wait for 2 seconds 
+}
+}
+}
+void changeLightsGreenRed(){
+digitalWrite(green, LOW);
+digitalWrite(yellow, HIGH);
+delay(1000);
+
+digitalWrite(yellow, LOW);
+digitalWrite(red, HIGH);
+delay(1000);
+
+
+}
+void changeLightsRedGreen(){
+digitalWrite(red, LOW);
+delay(1000);
+digitalWrite(green, HIGH);
+delay(1000);
+}
