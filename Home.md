@@ -268,9 +268,9 @@ void loop() {
     delay(15);  // software debounce
     if (digitalRead(button) == HIGH) {
       changeLightsGreenRed();  //change lights from green to red
-      makeSound();             //make sound 
       delay(5000);             //wait for 5 seconds
       changeLightsRedGreen();  //change lights from red to green
+      makeSound();             //make sound
       delay(2000);             //wait for 2 seconds
     }
   }
