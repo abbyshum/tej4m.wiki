@@ -309,11 +309,6 @@ void makeSound(){
 }
 
 ``````
-![Capture](https://user-images.githubusercontent.com/131699605/235209219-2562f1d1-cbf9-4bd8-a4e2-db7b3b813a27.PNG)
-
-
-
-````````
 int button = 12;
 int red = 10;
 int yellow = 9;
@@ -381,4 +376,3 @@ void makeSound(){
     noTone(8);
   }
 }
-``````
