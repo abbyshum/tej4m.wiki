@@ -315,10 +315,10 @@ int yellow = 9;
 int green = 13;
 #include "pitches.h"
 int melody[] = {
-  NOTE_C1, NOTE_C1, NOTE_C1, NOTE_C1, NOTE_C1, 0, NOTE_C1, NOTE_C1
+  NOTE_C1, NOTE_E2, 0, NOTE_C1, NOTE_E2, 0, NOTE_C1, NOTE_E2
 };
 int noteDurations[] = {
-  2, 2, 2, 2, 2, 2, 2, 2
+  4, 4, 2, 4, 4, 2, 4, 4
 };
 void setup() {
   // put your setup code here, to run once:
