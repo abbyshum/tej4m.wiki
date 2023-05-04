@@ -448,3 +448,7 @@ void loop() {
   // print the number of seconds since reset:
   lcd.print(millis() / 1000);
 }
+
+![image](https://user-images.githubusercontent.com/131699605/236287130-8416744d-6c4c-4fb8-b734-1403602ef561.png)
+
+took apart the lcd wiring going to rewire it tomorrow 
