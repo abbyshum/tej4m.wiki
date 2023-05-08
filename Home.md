@@ -523,3 +523,5 @@ void loop() {
     lcd.print(count);}
   }
 }
+
+![image](https://user-images.githubusercontent.com/131699605/236894337-93100564-0dbe-4e5f-aa70-bc99686768ee.png)
