@@ -621,3 +621,5 @@ void walkCount(){
   lcd.setCursor(0,0);
   lcd.print("Stop");
 }
+
+![image](https://github.com/abbyshum/tej4m/assets/131699605/85f05daa-7af7-42fc-a1af-fe4d719a401e)
