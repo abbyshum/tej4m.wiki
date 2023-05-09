@@ -525,3 +525,99 @@ void loop() {
 }
 
 ![image](https://user-images.githubusercontent.com/131699605/236894337-93100564-0dbe-4e5f-aa70-bc99686768ee.png)
+
+``````
+int button = 6;
+int red = 10;
+int yellow = 9;
+int green = 13;
+#include "pitches.h"
+int melody[] = {
+  NOTE_C1, NOTE_C1, NOTE_C1, NOTE_C1, NOTE_C1, 0, NOTE_C1, NOTE_C1
+};
+int noteDurations[] = {
+  2, 2, 2, 2, 2, 2, 2, 2
+};
+
+// include the library code:
+#include <LiquidCrystal.h>
+
+// initialize the library by associating any needed LCD interface pin
+// with the arduino pin number it is connected to
+const int rs = 11, en = 12, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(button, INPUT);
+  digitalWrite(red, HIGH);
+  
+  // set up the LCD's number of columns and rows:
+  lcd.begin(16, 2);
+  // Print a message to the LCD.
+  lcd.print("Stop");
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  if (digitalRead(button) == HIGH) {
+    delay(15);  // software debounce
+    if (digitalRead(button) == HIGH) {
+      changeLightsRedGreen();  //change lights from red to green 
+      makeSound();             //make sound
+      walkCount();             //start countdown for walking
+      delay(1000);             //wait for 5 seconds
+      changeLightsGreenRed();  //change lights from green to red
+      delay(2000);             //wait for 2 seconds
+    }
+  }
+}
+void changeLightsGreenRed() { //change lights from green to red
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(1000);
+
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  delay(1000);
+}
+void changeLightsRedGreen() { //change lights from red to green 
+  digitalWrite(red, LOW);
+  delay(1000);
+  digitalWrite(green, HIGH);
+  delay(1000);
+}
+void makeSound(){
+  for (int thisNote = 0; thisNote < 8; thisNote++) {
+
+    // to calculate the note duration, take one second
+    // divided by the note type.
+    //e.g. quarter note = 1000 / 4, eighth note = 1000/8, etc.
+    int noteDuration = 1000 / noteDurations[thisNote];
+    tone(8, melody[thisNote], noteDuration);
+
+    // to distinguish the notes, set a minimum time between them.
+    // the note's duration + 30% seems to work well:
+    int pauseBetweenNotes = noteDuration * 1.30;
+    delay(pauseBetweenNotes);
+    // stop the tone playing:
+    noTone(8);
+  }
+}
+void walkCount(){
+  // set the cursor to column 0, line 1
+  lcd.setCursor(0,0);
+  lcd.print("Walk");
+  while(millis()<=20000){
+    lcd.setCursor(0, 1);
+    lcd.print(20- millis() / 1000);
+    int count = 20 - millis() / 1000;
+    if (count < 10){
+    lcd.print(' ');  
+    }
+  }
+  lcd.setCursor(0,0);
+  lcd.print("Stop");
+}
